@@ -1,0 +1,93 @@
+#include<stdio.h>
+#include<string.h>
+
+void createAccount();
+void depositMoney();
+void withdrewMoney();
+void checkBalance();
+const char ACCOUNT_FILE = "account.dat";// kyu lagaya??
+typedef struct{
+    char name[50];
+    int acc_no;
+    float balance;
+}Account;
+
+
+int main()
+{
+while(1)
+{
+    int choice;
+    printf("\n1. Create Account.");
+    printf("\n2. Deposit Money.");
+    printf("\n3. Withdrew Money.");
+    printf("\n4. Cheque Balance.");
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+        createAccount();
+        break;
+        case 2:
+        depositMoney();
+        break;
+        case 3:
+        withdrewMoney();
+        break;
+        case 4:
+        checkBalance();
+        break;
+        case 5:
+        printf("\nClosing the Bank, thank you for visiting us.\n");
+        return 0;
+        break;
+        default:
+        printf("Invalid Choice.");
+        break;
+    }
+}
+
+}
+
+
+void createAccount()
+{
+    Account acc;
+    FILE *file=fopen(ACCOUNT_FILE, "ab+");
+    if(file==NULL)
+    {
+        printf("\nUnable to open file.");
+        return;
+    }
+    
+    char c;
+    do{
+        c=getchar();
+    }
+    while(c != '\n' && c!=EOF);
+
+    printf("\nEnter your name: ");
+    fgets(acc.name, sizeof(acc.name), stdin);
+    int ind = strcspn(acc.name, "\n");
+    acc.name[ind]='\0';
+    printf("\nEnter your account number: ");
+    scanf("%d", &acc.acc_no);
+    acc.balance=0;
+
+    fwrite(&acc, sizeof(acc), 1, file);
+    fclose(file);
+    printf("\nAccount Created Successfully!!");
+
+}
+void depositMoney(){
+
+}
+
+void withdrawMoney(){
+
+}
+void checkBalance(){
+    
+}
